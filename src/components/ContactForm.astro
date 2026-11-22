@@ -1,6 +1,11 @@
 ---
 import { u } from '../lib/base';
 
+interface Props {
+  bookingUrl?: string;
+}
+const { bookingUrl } = Astro.props;
+
 // Samme Google Apps Script som kontaktformularerne på de andre sites.
 // Mails går til psykolog@dittemunchandersen.dk.
 const endpoint =
@@ -8,7 +13,7 @@ const endpoint =
 ---
 
 <section class="content-section contact-form-section" id="kontaktformular">
-  <div class="wrap">
+  <div class:list={['wrap', { 'contact-with-booking': bookingUrl }]}>
     <div class="form-card">
       <span class="eyebrow">Send en besked</span>
       <h2>Skriv til mig, eller bliv ringet op</h2>
@@ -63,6 +68,14 @@ const endpoint =
         </p>
       </form>
     </div>
+    {bookingUrl && (
+      <aside class="booking-card">
+        <span class="eyebrow">Book direkte</span>
+        <h2>Vælg selv en tid</h2>
+        <p>Vil du hellere selv vælge tid, kan du booke en samtale direkte i min kalender.</p>
+        <p><a class="btn" href={bookingUrl}>Vælg tid i kalenderen</a></p>
+      </aside>
+    )}
   </div>
 </section>
 
@@ -283,6 +296,37 @@ const endpoint =
     margin: 0;
     font-size: 0.9rem;
     color: var(--muted);
+  }
+  .contact-with-booking {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .contact-with-booking .form-card {
+    max-width: none;
+    margin: 0;
+  }
+  .booking-card {
+    background: var(--mint);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 32px;
+  }
+  .booking-card h2 {
+    margin: 0 0 12px;
+  }
+  .booking-card p {
+    margin: 0 0 20px;
+    color: var(--ink-2);
+  }
+  .booking-card p:last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 900px) {
+    .contact-with-booking {
+      grid-template-columns: 1fr;
+    }
   }
   @media (max-width: 640px) {
     .form-card {
