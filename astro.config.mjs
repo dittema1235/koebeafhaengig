@@ -7,5 +7,5 @@ export default defineConfig({
   base: githubPages ? '/koebeafhaengig' : '/',
   output: 'static',
   build: { format: 'directory' },
-  trailingSlash: 'never'
+  trailingSlash: 'always'
 });

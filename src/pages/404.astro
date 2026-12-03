@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { u } from '../lib/base';
+---
+<Layout title="Siden findes ikke" description="Den side, du leder efter, findes ikke." popup={false} noindex>
+  <header class="page-hero"><div class="narrow"><span class="eyebrow">Fejl 404</span><h1>Hov, den side findes ikke</h1><p class="lead">Måske er adressen stavet forkert, eller også er siden flyttet. Det sker. Gå til forsiden, eller kig forbi artiklerne.</p></div></header>
+  <section class="content-section"><div class="narrow"><div class="hero-actions"><a class="btn" href={u('/')}>Gå til forsiden</a><a class="btn light" href={u('/bloggen')}>Læs artiklerne</a></div></div></section>
+</Layout>
