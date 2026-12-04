@@ -1,3 +1,10 @@
 # Gamle adresser, som før viste forsiden
 /online26 / 301
 /online26/ / 301
+
+# Den gamle blogoversigt er samlet med /bloggen/. Artiklerne under /blog/ beholder deres adresser.
+/blog /bloggen/ 301
+/blog/ /bloggen/ 301
+/blog/categories/131178 /bloggen/ 301
+/blog/categories/131178/ /bloggen/ 301
+/blog.xml /bloggen/ 301
