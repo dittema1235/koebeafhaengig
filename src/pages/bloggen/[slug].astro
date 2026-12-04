@@ -4,8 +4,20 @@ import data from '../../data/articles.json';
 import { u } from '../../lib/base';
 export function getStaticPaths() { return data.modern.map(post => ({ params: { slug: post.slug }, props: { post } })); }
 const { post } = Astro.props;
+const updated = new Date(`${post.updated}T12:00:00Z`).toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const site = 'https://www.koebeafhaengig.dk';
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  image: [`${site}/billeder/ditte-deling.jpg`],
+  dateModified: post.updated,
+  author: { '@type': 'Person', '@id': `${site}/om-ditte/#person`, name: 'Ditte Munch-Andersen', url: `${site}/om-ditte/` },
+  mainEntityOfPage: `${site}/bloggen/${post.slug}/`
+};
 ---
 <Layout title={post.seoTitle ?? post.title} description={post.excerpt} type="article">
-  <header class="page-hero"><div class="narrow"><a class="eyebrow" href={u('/bloggen')}>← Tilbage til bloggen · {post.category}</a><h1>{post.title}</h1><p class="article-meta">Ditte Munch-Andersen · Klinisk psykolog · {post.readingTime} læsetid</p></div></header>
+  <header class="page-hero"><div class="narrow"><a class="eyebrow" href={u('/bloggen')}>← Tilbage til bloggen · {post.category}</a><h1>{post.title}</h1><p class="article-meta">Ditte Munch-Andersen · Klinisk psykolog · Senest opdateret {updated} · {post.readingTime} læsetid</p></div></header>
   <section class="content-section"><article class="narrow prose" set:html={post.content} /><div class="narrow article-cta"><h3>Vil du arbejde med dit eget mønster?</h3><p>Onlineforløbet Slip din købetrang giver dig konkrete redskaber. Du arbejder i dit eget tempo, og individuelle samtaler kan tilkøbes efter behov.</p><a class="btn" href={`${u('/')}#forloeb`}>Se onlineforløbet</a></div></section>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
 </Layout>
