@@ -2,7 +2,7 @@ import sharp from 'sharp';
 import { readFile } from 'node:fs/promises';
 
 // Laver en let udgave af portrættet, når sitet bygges.
-// Originalen (public/billeder/ditte.png) bliver ikke ændret.
+// Kilde: public/billeder/ditte-forfatter.webp.
 export async function GET() {
   const original = await readFile('public/billeder/ditte-forfatter.webp');
   const body = await sharp(original).webp({ quality: 82 }).toBuffer();
