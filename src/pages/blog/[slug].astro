@@ -2,10 +2,33 @@
 import Layout from '../../layouts/Layout.astro';
 import data from '../../data/articles.json';
 import { u } from '../../lib/base';
+import { metaDescription, legacyDateToIso, breadcrumbSchema } from '../../lib/seo';
 export function getStaticPaths() { return data.legacy.map(post => ({ params: { slug: post.slug }, props: { post } })); }
 const { post } = Astro.props;
+const site = 'https://www.koebeafhaengig.dk';
+const description = metaDescription(post.excerpt);
+const published = legacyDateToIso(post.date);
+const imageSize = post.image?.match(/(\d+)w-(\d+)h/);
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description,
+  inLanguage: 'da-DK',
+  image: [post.image ? `${site}${post.image}` : `${site}/billeder/ditte-deling.jpg`],
+  ...(published ? { datePublished: published } : {}),
+  author: { '@type': 'Person', '@id': `${site}/om-ditte/#person`, name: 'Ditte Munch-Andersen', url: `${site}/om-ditte/` },
+  mainEntityOfPage: `${site}/blog/${post.slug}/`
+};
+const breadcrumbs = breadcrumbSchema([
+  { name: 'Forside', path: '/' },
+  { name: 'Blog', path: '/bloggen/' },
+  { name: post.title, path: `/blog/${post.slug}/` }
+]);
 ---
-<Layout title={post.title} description={post.excerpt} type="article">
+<Layout title={post.title} description={description} type="article">
   <header class="page-hero"><div class="narrow"><a class="eyebrow" href={u('/bloggen')}>← Tilbage til bloggen</a><h1>{post.title}</h1><p class="article-meta">Af Ditte Munch-Andersen {post.date && `· ${post.date}`} {post.readingTime && `· ${post.readingTime}`}</p></div></header>
-  <section class="content-section"><article class="narrow prose">{post.image && <img src={post.image} alt="" loading="lazy" />}<Fragment set:html={post.content.replaceAll('href="/', `href="${u('/')}`)} /></article><div class="narrow article-cta"><h3>Slip din købetrang</h3><p>Få hjælp til at forstå og ændre de mønstre, der driver dine impulskøb. Onlineforløbet har én Basis-pakke, og individuelle samtaler kan tilkøbes efter behov.</p><a class="btn" href={`${u('/')}#forloeb`}>Læs om forløbet</a></div></section>
+  <section class="content-section"><article class="narrow prose">{post.image && <img src={post.image} alt={post.title} width={imageSize?.[1]} height={imageSize?.[2]} fetchpriority="high" />}<Fragment set:html={post.content.replaceAll('href="/', `href="${u('/')}`)} /></article><div class="narrow article-cta"><h3>Slip din købetrang</h3><p>Få hjælp til at forstå og ændre de mønstre, der driver dine impulskøb. Onlineforløbet har én Basis-pakke, og individuelle samtaler kan tilkøbes efter behov.</p><a class="btn" href={`${u('/')}#forloeb`}>Læs om forløbet</a></div></section>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbs)}></script>
 </Layout>
